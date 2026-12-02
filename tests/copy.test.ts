@@ -146,10 +146,16 @@ describe('/settings/', () => {
 
 describe('/sources/', () => {
   const text = textOf('sources');
-  const boards = ['LaraJobs', 'Jobicy', 'Remotive', 'Himalayas', 'We Work Remotely'];
+  const boards = ['Jobicy', 'Remotive', 'Himalayas', 'We Work Remotely'];
 
   it('names each job board with its attribution', () => {
     for (const board of boards) expect(text).toContain(`via ${board}`);
+    expect(text).toContain('four public job boards');
+  });
+
+  it('says that LaraJobs is paused, as the app does since v1.1.1', () => {
+    expect(text).not.toContain('via LaraJobs');
+    expect(text).toContain('LaraJobs is paused while its new terms are checked.');
   });
 
   it('names each career page provider', () => {
@@ -188,11 +194,11 @@ describe('/help/', () => {
 
   it('lists what the diagnostic report has, as the app does', () => {
     expect(text).toContain('the app version, the macOS version, the PHP version and the status of each source');
-    expect(text).toContain('Sudo Hire 1.1.0');
+    expect(text).toContain('Sudo Hire 1.1.1');
   });
 
   it('records the release that it was checked against', () => {
-    expect(readFileSync(join(dist, 'help', 'index.html'), 'utf8')).toContain('Checked against sudo-hire v1.1.0.');
+    expect(readFileSync(join(dist, 'help', 'index.html'), 'utf8')).toContain('Checked against sudo-hire v1.1.1.');
   });
 
   it('says where to see why a job matched a keyword', () => {
@@ -209,15 +215,18 @@ describe('/roadmap/', () => {
     expect(text).toContain('Sudo Hire 1.1.0 is ready. It installs when you quit Sudo Hire.');
     expect(text).toContain('SmartRecruiters and BambooHR');
     expect(text).toContain('Next read at 23:55');
+    expect(text).toContain('LaraJobs again, if its terms allow it');
+    expect(text).toContain('A company name in the link cannot end with a dot');
+    expect(text).toContain('23 Nov 17:10');
   });
 
   it('starts after the last release and says what it already shows for a tag match', () => {
-    expect(text).toContain('planned for Sudo Hire after v1.1.0');
+    expect(text).toContain('planned for Sudo Hire after v1.1.1');
     expect(text).toContain('Since v1.0.2, the list row says where the keyword matched');
   });
 
   it('records the roadmap that it was checked against', () => {
-    expect(readFileSync(join(dist, 'roadmap', 'index.html'), 'utf8')).toContain('Checked against sudo-hire main at f20fe06.');
+    expect(readFileSync(join(dist, 'roadmap', 'index.html'), 'utf8')).toContain('Checked against sudo-hire main at dc80b06.');
   });
 
   it('is in its own group of the navigation', () => {

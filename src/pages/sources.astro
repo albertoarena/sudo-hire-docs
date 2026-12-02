@@ -5,7 +5,6 @@ import { checkedAgainst } from '../data/app';
 
 // The job boards of the app, in the order of the Sources pane.
 const boards = [
-  { name: 'LaraJobs', hours: 2 },
   { name: 'Jobicy', hours: 6 },
   { name: 'Remotive', hours: 6 },
   { name: 'Himalayas', hours: 2 },
@@ -24,7 +23,7 @@ const sections = [
     <div>
       <h1>Where do the jobs come from?</h1>
       <div class="answer">
-        <p>Sudo Hire reads two kinds of source: five public job boards, and the career pages of the companies that you add. Every job says where it comes from, with “via” and the name of the source.</p>
+        <p>Sudo Hire reads two kinds of source: four public job boards, and the career pages of the companies that you add. Every job says where it comes from, with “via” and the name of the source.</p>
       </div>
       <Contents sections={sections} />
 
@@ -42,6 +41,7 @@ const sections = [
         </table>
       </div>
       <p>Every board is on by default. No board needs an account or a key. To turn a board off, use the switch in Settings, Sources.</p>
+      <p>LaraJobs is paused while its new terms are checked. Since v1.1.1, Sudo Hire does not read LaraJobs, and the Sources pane does not show it. LaraJobs jobs that are already in the list stay until Sudo Hire deletes them with other old jobs, 30 days after it last saw them.</p>
 
       <h2 id="career-pages">Which career pages can it read?</h2>
       <p>Sudo Hire reads the career pages of companies that use Greenhouse, Lever, Ashby, Personio or Workable. The list of companies starts empty. Add a company in Settings, Companies: choose the provider, then type the company name as it is in the link of its career page.</p>
